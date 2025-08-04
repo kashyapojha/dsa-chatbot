@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-container {
+  width: 90%;
+  max-width: 600px;
+  height: 80vh;
+  background-color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+  padding: 16px;
+  background-color: #4b6cb7;
+  background-image: linear-gradient(315deg, #4b6cb7 0%, #182848 74%);
+  color: white;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background-color: #f9f9f9;
+}
+
+.message {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 75%;
+  word-wrap: break-word;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+.user-message {
+  background-color: #dcf8c6;
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.bot-message {
+  background-color: #e2e2ff;
+  align-self: flex-start;
+  margin-right: auto;
+}
+
+form {
+  display: flex;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+
+#user-input {
+  flex: 1;
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  outline: none;
+  border-radius: 0;
+}
+
+button {
+  padding: 0 20px;
+  background-color: #4b6cb7;
+  color: white;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #3a549b;
+}
+
+/* Support for inline code, bold, italic formatting in bot replies */
+.bot-message strong {
+  font-weight: bold;
+}
+
+.bot-message em {
+  font-style: italic;
+}
+
+.bot-message code {
+  background: #f4f4f4;
+  color: #c7254e;
+  padding: 2px 5px;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Preformatted code blocks */
+.bot-message pre {
+  background: #f4f4f4;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
