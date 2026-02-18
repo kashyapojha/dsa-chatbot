@@ -12,7 +12,7 @@ chatForm.addEventListener('submit', async (e) => {
   userInput.value = '';
 
   try {
-    const res = await fetch('http://localhost:3000/api/chat', {
+    const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question })
@@ -30,11 +30,7 @@ chatForm.addEventListener('submit', async (e) => {
 function appendMessage(message, className, isHTML = false) {
   const messageDiv = document.createElement('div');
   messageDiv.className = `message ${className}`;
-  if (isHTML) {
-    messageDiv.innerHTML = message;
-  } else {
-    messageDiv.innerHTML = message.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  }
+  messageDiv.innerHTML = isHTML ? message : message.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   messagesDiv.appendChild(messageDiv);
   messagesDiv.scrollTop = messagesDiv.scrollHeight;
 }
